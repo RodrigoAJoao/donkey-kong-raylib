@@ -17,7 +17,9 @@
 #include "pauseMenu.h"
 #include "GameOver.h"
 #include "resetGame.h"
-
+#include "mapTransition.h"
+#include "rankingManager.h"
+#include "SortRanking.h"
 
 int main(){
    
@@ -38,6 +40,14 @@ int main(){
     ENEMY enemy[mapa.enemyCounter];
     memset(enemy, 0, sizeof(ENEMY) * (mapa.enemyCounter > 0 ? mapa.enemyCounter : 1)); //TIRAR DEPOIS
 
+    //PLACAR
+    PLACAR placarJogador = {.nome = "PINTO", .pontuacao = 300, .tempo = 3000, .time = 12};
+    PLACAR placar[10];
+
+
+    //RANKING MANAGER
+    rankingManager(placar,&placarJogador,&gameState);
+    SortRanking(placar,&placarJogador,&gameState);
 
 
     //Inicializa seed de número aleatório
@@ -77,7 +87,7 @@ int main(){
             {
                 
                 //GameOver(&gameState);
-                resetGame(&player,enemy,&mapa,&gameScore,&gameState);
+                resetGame(&player,enemy,&mapa,&gameScore,&gameState, &placarJogador);
             }
 
             if(gameState.flagDamage == 1)
@@ -100,6 +110,12 @@ int main(){
                     initPos(&mapa,&player,enemy);
                 }
             }
+
+            if(gameState.flagTransition == 1)
+            {
+                gameState.flagTransition = 0;
+                mapTransition(&player,&mapa,enemy,&gameScore);
+            }
         }
 
 
@@ -112,7 +128,7 @@ int main(){
             }
             else if(gameState.flagRanking == 1)
             {
-                rankingMenu();
+                rankingMenu(placar);
             }
             else if(gameState.flagStart == 1)
             {

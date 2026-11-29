@@ -5,8 +5,13 @@
 #include <string.h>
 #include <stdio.h>
 
-void resetGame(PLAYER *p, ENEMY *e, MAP *m, SCORE *s, ESTADOS *state)
+void resetGame(PLAYER *p, ENEMY *e, MAP *m, SCORE *s, ESTADOS *state, PLACAR *placarJogador)
 {
+    //PLACAR
+    strcpy(placarJogador->nome,"Rodrigo"); //PlaceHolder chamar a função do nome aqui
+    placarJogador->pontuacao = s->highScore;
+    placarJogador->tempo = s->tempo;
+
     //ESTADOS
     *state = (ESTADOS){
         .flagMenu = 1,
@@ -20,6 +25,7 @@ void resetGame(PLAYER *p, ENEMY *e, MAP *m, SCORE *s, ESTADOS *state)
     s->highScore = 0;
     s->tempo = 0;
 
+
     //PLAYER
     p->vida = 3;
     p->velocity.x = 5;
@@ -28,6 +34,7 @@ void resetGame(PLAYER *p, ENEMY *e, MAP *m, SCORE *s, ESTADOS *state)
     p->subirEscada = 0;
 
     //MAPA
+    strcpy(m->local, "maps/mapa1.txt");
     memset(m->matriz, ' ', sizeof(m->matriz));
     m->enemyCounter = 0;
     map(m);

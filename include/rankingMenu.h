@@ -4,6 +4,6 @@
 
 #include "game_structs.h"
 
-void rankingMenu();
+void rankingMenu(PLACAR *placar);
 
 #endif

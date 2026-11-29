@@ -4,6 +4,6 @@
 
 #include "game_structs.h"
 // Function prototype (declaration)
-void resetGame(PLAYER *p, ENEMY *e, MAP *m, SCORE *s, ESTADOS *state);
+void resetGame(PLAYER *p, ENEMY *e, MAP *m, SCORE *s, ESTADOS *state, PLACAR *placarJogador);
 
 #endif

@@ -41,6 +41,9 @@ typedef struct {
     int flagPause;
     int flagGameOver;
     int flagDamage;
+    int flagTransition;
+    int flagSortTime;
+    int flagSortScore;
 } ESTADOS;
 
 typedef struct{
@@ -52,6 +55,15 @@ typedef struct{
     float popUpTimer;
     int flagPopUp;
 } SCORE;
+
+typedef struct
+{
+    char nome[20];
+    int time;
+    double tempo;
+    double pontuacao;
+} PLACAR;
+
 
 
 typedef struct {

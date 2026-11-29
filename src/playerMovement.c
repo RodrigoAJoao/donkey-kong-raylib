@@ -28,7 +28,7 @@ void playerMovement(PLAYER *p, MAP *mapa, ENEMY *e, ESTADOS *state)
 	//printf("mapaMatriz[%d][%d] = %c\n colunaPlayertrue = %0.2f linhaPlayerTrue = %0.2f \n", linhaPlayer, colunaPlayer, mapa->matriz[linhaPlayer][colunaPlayer],colunaPlayerFloat,linhaPlayerFloat);
 	//printf("%d", p->isJumping);
 
-	printf("charChao - %c\n", charChao);
+	//printf("charChao - %c\n", charChao);
 
 	//MOVIMENTO HORIZONTAL
 	//Checa se tem uma plataforma Z embaixo do jogador
@@ -179,7 +179,7 @@ void playerMovement(PLAYER *p, MAP *mapa, ENEMY *e, ESTADOS *state)
 	//TRANSIÇÃO DE FASE
 	if(charPosicaoAtual == 'F')
 	{
-		mapTransition(p,mapa,e,linhaPlayer, colunaPlayer);
+		state->flagTransition = 1;
 	}
 
 }
