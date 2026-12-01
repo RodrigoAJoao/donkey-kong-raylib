@@ -1,0 +1,47 @@
+#include "raylib.h"
+#include "map.h"
+#include <time.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include "game_structs.h"
+
+/*P Posic¸ao inicial do jogador ˜
+ E  Inimigos (1 ou mais)
+ Z Plataformas
+ S Subida de escada
+ D Descida de escada
+ F Porta (Final da Fase)
+ H Escada (Nenhum efeito apenas sprite visual)
+*/
+
+
+void renderMapa(MAP *mapa)
+{
+    for(int i = 0; i < LINHA; i++)
+    {
+        for(int j = 0; j < COLUNA + 1; j++)
+        {
+            switch(mapa->matriz[i][j]) //Switch case com cada case sendo uma das letras e com isso renderizando cada sprite correspondente
+            {
+                case('Z'):
+                    DrawRectangle(MARGEM + (j*30),MARGEM + (i*30),30,30,BLUE);
+                    break;
+                case('S'):
+                    DrawRectangle(MARGEM + (j*30),MARGEM + (i*30),30,30,LIME);
+                    break;
+                case('H'):
+                    DrawRectangle(MARGEM + (j*30),MARGEM + (i*30),30,30,GREEN);
+                    break;
+                case('F'):
+                    DrawRectangle(MARGEM + (j*30),MARGEM + (i*30),30,30,YELLOW);
+                    break;
+                case('D'):
+                    DrawRectangle(MARGEM + (j*30),MARGEM + (i*30),30,30,DARKGREEN);
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+}
+
